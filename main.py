@@ -288,7 +288,7 @@ def run() -> None:
         description="University of Delaware CISC 106 renewable energy project screening tool.",
         sources="Lazard LCOE+ v18.0, Drafter documentation, and illustrative classroom assumptions.",
         planning=["Planning document", "PLANNING.md"],
-        links=[LAZARD]
+        links=["https://github.com/ssosalevis26-coder/Transmission-infrastructure-cost-calculator"]
     )
     set_website_framed(False)
     hide_debug_information()
