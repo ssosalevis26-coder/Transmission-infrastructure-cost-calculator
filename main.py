@@ -287,8 +287,8 @@ def run() -> None:
         author="Salvador Sosa",
         description="University of Delaware CISC 106 renewable energy project screening tool.",
         sources="Lazard LCOE+ v18.0, Drafter documentation, and illustrative classroom assumptions.",
-        planning=Link("Planning document", "PLANNING.md"),
-        links=[LAZARD],
+        planning=["Planning document", "PLANNING.md"],
+        links=[LAZARD]
     )
     set_website_framed(False)
     hide_debug_information()
