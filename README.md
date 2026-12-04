@@ -32,6 +32,9 @@ Open the address printed by Drafter. Start at **UGI study**, then open **Lifetim
 
 ## Research and methods
 
+Homepage photograph by Michelle Ailport, Bureau of Land Management Arizona.
+[Original and public-domain credit](https://commons.wikimedia.org/wiki/File:Transmission_line_on_Arizona_public_lands_(54580702749).jpg)
+
 UGI Utilities' six work packages sum to **$94.00M** in its March 2026 construction planning estimate. The default **$150.40M** partial model applies DOE's 1.5% annual upkeep assumption over 40 years. The optional **$162.62M** example adds adjustable replacement and retirement allowances and subtracts a salvage credit. Appendix A shows the inputs, equations and updated results. Sources and Methods gives the scope and page references for each document. [PJM slide 6](https://www.pjm.com/-/media/DotCom/committees-groups/committees/teac/2026/20260310/20260310-item-04---ugi-supplemental-projects.pdf#page=6), [DOE chapter 2, p. 32](https://www.energy.gov/sites/default/files/2024-10/NationalTransmissionPlanningStudy-Chapter2.pdf#page=50)
 
 ## Verify and deploy

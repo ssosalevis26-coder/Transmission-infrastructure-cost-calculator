@@ -3,7 +3,8 @@
 from collections.abc import Callable
 
 from drafter import (
-    Button, CheckBox, Div, Header, Image, Label, Link, Page, PageContent, RawHTML, SelectBox, Table, TextBox,
+    Button, CheckBox, Div, Header, Image, Label, Link, Page, PageContent, Paragraph, RawHTML,
+    SelectBox, Table, TextBox,
     add_website_css_file, add_website_file, hide_debug_information, route, set_site_information,
     set_website_framed, set_website_title, start_server,
 )
@@ -13,28 +14,35 @@ from models import MAX_NAME_LENGTH, State
 from research_data import CONSTRUCTION, CT, DOE, MISO, PACKAGES, PJM, REPOSITORY, SOURCES, TRANSFORMER
 
 
-def page(state: State, title: str, content: list[PageContent], theme: str = "") -> Page:
+def page(state: State, title: str, content: list[PageContent], section: str = "") -> Page:
     """Wrap every view in the shared navigation, reading area, and footer."""
+    destinations = (
+        ("How the grid works", grid), ("UGI study", study), ("Lifetime bill", lifetime),
+        ("Cost stages", stages), ("Equipment", equipment), ("Appendix A", appendix),
+        ("Sources", sources), ("About", about), ("Saved scenarios", compare),
+    )
     navigation = Div(
-        Link("Grid Velocity", index, classes="brand"),
         Div(
-            Link("How the grid works", grid), Link("UGI study", study), Link("Lifetime bill", lifetime),
-            Link("Cost stages", stages), Link("Equipment", equipment), Link("Appendix A", appendix),
-            Link("Sources", sources), Link("About", about), Link("Saved scenarios", compare),
-            classes="nav-links",
-        ),
+            Link("Grid Velocity", index, classes="brand"),
+            Div(*(Link(label, destination, classes="is-current" if section == destination.__name__ else "")
+                  for label, destination in destinations), classes="nav-links", role="navigation"),
+            classes="navigation-inner"),
         classes="navigation",
     )
-    footer = Div("Grid Velocity · University of Delaware CISC 106", Link("About", about),
-                 Link("GitHub repository", REPOSITORY), classes="footer")
+    footer = Div(Div("Grid Velocity · University of Delaware CISC 106", Link("About", about),
+                     Link("GitHub repository", REPOSITORY), classes="footer-inner"), classes="footer")
+    body = [Paragraph(item) if isinstance(item, str) else item for item in content]
+    if title:
+        body.insert(0, Header(title))
     return Page(state, [
-        navigation, Div(Header(title), *content, classes=f"panel {theme}"), footer,
+        navigation, Div(*body, classes=f"panel view-{section}", role="main"), footer,
     ])
 
 
 def card(title: str, *content: PageContent) -> Div:
     """Group related explanations under a descriptive heading."""
-    return Div(Header(title, level=2), *content, classes="card")
+    body = [Paragraph(item) if isinstance(item, str) else item for item in content]
+    return Div(Header(title, level=2), *body, classes="card")
 
 
 def next_link(label: str, destination: Callable[[State], Page]) -> Link:
@@ -45,19 +53,32 @@ def next_link(label: str, destination: Callable[[State], Page]) -> Link:
 @route
 def index(state: State) -> Page:
     """Introduce transmission costs and lead to the Pennsylvania case."""
-    return page(state, "What does it cost to build the power grid?", [
-        Div("PJM TRANSMISSION INFRASTRUCTURE", classes="eyebrow"),
-        Div("Explore what utilities spend to build the lines and substations that move electricity, "
-            "and how researchers estimate the cost of keeping them running.", classes="lead"),
-        next_link("Explore the $94M Pennsylvania project", study),
+    return page(state, "", [
+        Div(
+            Div(
+                Div("PJM transmission infrastructure", classes="eyebrow"),
+                Header("What does it cost to build the power grid?"),
+                Paragraph("Explore what utilities spend to build the lines and substations that move electricity, "
+                          "and how researchers estimate the cost of keeping them running.", classes="lead"),
+                next_link("Explore the $94M Pennsylvania project", study),
+                classes="hero-copy",
+            ),
+            Div(
+                Image("transmission.webp", alt="Transmission line across public lands in Arizona."),
+                Link("Photo by Michelle Ailport · BLM Arizona", "https://www.flickr.com/photos/blmaz/54580702749",
+                     classes="photo-credit"),
+                classes="hero-image",
+            ),
+            classes="hero",
+        ),
         Div(
             card("Where electricity goes", "Follow power from solar panels and wind turbines to your home.",
                  Link("How the grid works", grid)),
             card("What the figures cover", "The case covers transmission infrastructure. Solar and wind explain "
                  "where electricity comes from. Their generation costs are outside this study."),
-            classes="card-grid",
+            classes="home-links",
         ),
-    ], "hero")
+    ], "index")
 
 
 @route
@@ -73,11 +94,18 @@ def grid(state: State) -> Page:
     )
     return page(state, "How electricity gets to your house", [
         "Follow the path from renewable generation through transmission and local delivery.",
-        Image("grid.svg", alt="Solar panels and wind, step-up transformer, transmission tower, substation, "
-                              "local wires, then a home. The six steps are explained below.", classes="diagram"),
-        Div(*(card(heading, detail) for heading, detail in steps), classes="card-grid"),
+        Div(
+            Header("From generation to your home", level=2),
+            Div(Image("grid.svg", alt="Solar panels and wind, step-up transformer, transmission tower, substation, "
+                                      "local wires, then a home. The six steps are explained below.",
+                      classes="diagram"), classes="diagram-scroll",
+                tabindex=0, role="region", aria_label="Electricity path diagram"),
+            Paragraph("Scroll the diagram to follow all six steps.", classes="diagram-hint"),
+            Div(*(card(heading, detail) for heading, detail in steps), classes="grid-steps"),
+            classes="diagram-panel",
+        ),
         next_link("Explore the UGI study", study),
-    ])
+    ], "grid")
 
 
 @route
@@ -92,12 +120,13 @@ def study(state: State) -> Page:
         "The customer requested 100 MW initially and 200 MW in total. MW (megawatt) measures electric power. "
         "kV (kilovolt) measures voltage. MVA (megavolt-ampere) describes apparent power used to rate equipment.",
         Header("Where the $94 million goes", level=2),
-        Div(Table(rows, ["Construction work", "Published estimate", "Share", "What it covers"]), classes="scroll"),
+        Div(Table(rows, ["Construction work", "Published estimate", "Share", "What it covers"]),
+            classes="scroll cost-table", tabindex=0, role="region", aria_label="Construction cost table"),
         "These were planning figures at the engineering stage. The $65M Newport package covers the station "
         "with two transformers and its associated connection. Individual equipment invoices are unavailable.",
         Link("Original UGI presentation, slides 5–6", PJM),
         next_link("Explore the lifetime bill", lifetime),
-    ])
+    ], "study")
 
 
 def input_field(label: str, key: str, value: str, help_text: str) -> Div:
@@ -116,23 +145,19 @@ def lifetime_view(state: State, values: tuple[str, ...], expanded: bool, error: 
         [f"Modeled routine upkeep over {state.years} years", money(current.upkeep)],
         ["Partial model · construction plus routine upkeep", money(current.partial)],
     ]
-    content = [
-        "The partial model adds estimated routine care to UGI's original construction estimate. "
-        "Amounts use constant dollars and are added without discounting.",
-        Div(Table(rows, ["Partial lifetime bill", "Amount"]), classes="scroll"),
+    results = [
+        Div(Table(rows, ["Partial lifetime bill", "Amount"]), classes="scroll cost-table"),
         Link("DOE national planning factor, Chapter 2 p. 32", DOE),
     ]
     if state.expanded:
-        content.append(card("Expanded what-if · example allowances",
+        results.append(card("Expanded what-if · example allowances",
                             Table([["Major replacement", money(current.replacement)],
                                    ["Retirement and removal", money(current.retirement)],
                                    ["Salvage credit (subtracted)", money(current.salvage)],
                                    ["Expanded what-if total", money(current.expanded)]], ["Modeled line", "Amount"])))
-    if error:
-        content.append(Div(error + " The bill still shows your last valid inputs.", classes="error", role="alert"))
-    content.extend([
+    controls = [
         Header("Adjust the model", level=2),
-        "All percentages use the original $94M as their base. Enter 0–100%, with up to two decimal places.",
+        Paragraph("All percentages use the original $94M as their base. Enter 0–100%, with up to two decimal places."),
         Div(
             input_field("Study years", "years", values[0], "1–100 whole years. Default 40 adds 40 years of upkeep."),
             input_field("Annual routine upkeep (%)", "upkeep", values[1], "DOE default 1.5%. Applied each year."),
@@ -148,12 +173,18 @@ def lifetime_view(state: State, values: tuple[str, ...], expanded: bool, error: 
         Div(Button("Update the bill", calculate, classes="primary"), Button("Restore defaults", reset),
             classes="actions"),
         Link("See the equations for the current inputs", appendix),
+    ]
+    if error:
+        controls.insert(1, Div(error + " The bill still shows your last valid inputs.", classes="error", role="alert"))
+    return page(state, "What could the grid cost over its lifetime?", [
+        "The partial model adds estimated routine care to UGI's original construction estimate. "
+        "Amounts use constant dollars and are added without discounting.",
+        Div(Div(*results, classes="bill-results"), Div(*controls, classes="model-controls"), classes="bill-layout"),
         card("Save the current bill for comparison",
              Label("Scenario name (up to 60 characters)", "name"),
              TextBox("name", "", **{"aria-label": "Scenario name"}),
              Button("Save scenario", save_case), Link("View saved scenarios", compare)),
-    ])
-    return page(state, "What could the grid cost over its lifetime?", content)
+    ], "lifetime")
 
 
 @route
@@ -213,7 +244,7 @@ def comparison_view(state: State, error: str = "") -> Page:
         content.append(Div(error, classes="error", role="alert"))
     if not state.scenarios:
         content.append("Update and save a bill to start comparing scenarios.")
-        return page(state, "Saved scenarios", content)
+        return page(state, "Saved scenarios", content, "compare")
     rows = []
     names = []
     for scenario in state.scenarios:
@@ -228,7 +259,7 @@ def comparison_view(state: State, error: str = "") -> Page:
         Div(Button("Load selected scenario", load_case), Button("Remove selected scenario", remove_case),
             classes="actions"),
     ])
-    return page(state, "Saved scenarios", content)
+    return page(state, "Saved scenarios", content, "compare")
 
 
 @route
@@ -279,9 +310,9 @@ def stages(state: State) -> Page:
                  "The expanded bill uses an adjustable example allowance.", Link("Appendix A.4", appendix)),
             card("Retirement and recycling", "Crews remove equipment and restore land. Recoverable material can "
                  "offset some costs. Both amounts are adjustable examples.", Link("Appendix A.4", appendix)),
-            classes="card-grid",
+            classes="card-grid stage-grid",
         ),
-    ])
+    ], "stages")
 
 
 @route
@@ -301,7 +332,7 @@ def equipment(state: State) -> Page:
         "Factory labor and materials are embedded in the utility's purchase price. Adding them again "
         "would count the same expense twice.",
         next_link("See the cost stages", stages),
-    ])
+    ], "equipment")
 
 
 @route
@@ -345,7 +376,7 @@ def appendix(state: State) -> Page:
              "A present-value result requires an explicit schedule and justified rate."),
         Link("Full sources and scope", sources),
         next_link("Return to the lifetime bill", lifetime),
-    ])
+    ], "appendix")
 
 
 @route
@@ -358,7 +389,7 @@ def sources(state: State) -> Page:
         "Missing project details remain unknown. The model adds six distinct work packages once, "
         "then applies only the declared upkeep and what-if inputs.",
         Link("Reproduce the math in Appendix A", appendix),
-    ])
+    ], "sources")
 
 
 @route
@@ -369,8 +400,8 @@ def about(state: State) -> Page:
         "Grid Velocity explains what PJM transmission infrastructure costs using a Pennsylvania case study.",
         Link("View source code on GitHub", REPOSITORY, target="_blank", rel="noopener noreferrer"),
         RawHTML('<a href="PLANNING.md">Read the project planning record</a>'),
-        Link("Sources and methods", sources), Link("Appendix A", appendix),
-    ])
+        Div(Link("Sources and methods", sources), Link("Appendix A", appendix), classes="actions"),
+    ], "about")
 
 
 def run() -> None:
@@ -386,7 +417,7 @@ def run() -> None:
     set_website_framed(False)
     hide_debug_information()
     add_website_css_file("style.css")
-    add_website_file("grid.svg", "models.py", "cost_math.py", "research_data.py")
+    add_website_file("grid.svg", "mark.svg", "transmission.webp", "models.py", "cost_math.py", "research_data.py")
     add_website_file("PLANNING.md")
     start_server(State())
 
