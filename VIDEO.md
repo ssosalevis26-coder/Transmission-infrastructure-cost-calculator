@@ -1,4 +1,4 @@
-# Grid Velocity demo guide
+# Public Transmission Cost Calculator demo guide
 
 Record on the deployed public site with your own voice. Keep the recording under five minutes and show the deployed URL in the address bar.
 

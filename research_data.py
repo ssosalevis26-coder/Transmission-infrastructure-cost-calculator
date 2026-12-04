@@ -1,4 +1,4 @@
-"""Published inputs and primary-source links for Grid Velocity."""
+"""Published inputs and primary-source links for Public Transmission Cost Calculator."""
 
 REPOSITORY = "https://github.com/ssosalevis26-coder/Transmission-infrastructure-cost-calculator"
 PJM = (

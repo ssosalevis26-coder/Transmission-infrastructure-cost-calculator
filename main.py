@@ -1,4 +1,4 @@
-"""Grid Velocity, a Python/Drafter explorer of transmission infrastructure costs."""
+"""Public Transmission Cost Calculator, a Python/Drafter explorer of transmission infrastructure costs."""
 
 from collections.abc import Callable
 
@@ -23,14 +23,17 @@ def page(state: State, title: str, content: list[PageContent], section: str = ""
     )
     navigation = Div(
         Div(
-            Link("Grid Velocity", index, classes="brand"),
+            Link("Public Transmission Cost Calculator", index, classes="brand"),
             Div(*(Link(label, destination, classes="is-current" if section == destination.__name__ else "")
                   for label, destination in destinations), classes="nav-links", role="navigation"),
             classes="navigation-inner"),
         classes="navigation",
     )
-    footer = Div(Div("Grid Velocity · University of Delaware CISC 106", Link("About", about),
-                     Link("GitHub repository", REPOSITORY), classes="footer-inner"), classes="footer")
+    footer = Div(
+        Div("Public Transmission Cost Calculator · University of Delaware CISC 106",
+            Link("About", about), Link("GitHub repository", REPOSITORY), classes="footer-inner"),
+        classes="footer",
+    )
     body = [Paragraph(item) if isinstance(item, str) else item for item in content]
     if title:
         body.insert(0, Header(title))
@@ -395,9 +398,10 @@ def sources(state: State) -> Page:
 @route
 def about(state: State) -> Page:
     """Show the author, project scope, and exact repository link."""
-    return page(state, "About Grid Velocity", [
+    return page(state, "About Public Transmission Cost Calculator", [
         "Salvador Sosa · University of Delaware · CISC 106",
-        "Grid Velocity explains what PJM transmission infrastructure costs using a Pennsylvania case study.",
+        "Public Transmission Cost Calculator explains what PJM transmission infrastructure costs "
+        "using a Pennsylvania case study.",
         Link("View source code on GitHub", REPOSITORY, target="_blank", rel="noopener noreferrer"),
         RawHTML('<a href="PLANNING.md">Read the project planning record</a>'),
         Div(Link("Sources and methods", sources), Link("Appendix A", appendix), classes="actions"),
@@ -406,7 +410,7 @@ def about(state: State) -> Page:
 
 def run() -> None:
     """Configure assets and launch the native Drafter site."""
-    set_website_title("Grid Velocity")
+    set_website_title("Public Transmission Cost Calculator")
     set_site_information(
         author="Salvador Sosa",
         description="University of Delaware CISC 106 explorer of PJM transmission infrastructure costs.",
