@@ -3,8 +3,11 @@
 An educational Python and Drafter website by Salvador Sosa for University of Delaware CISC 106. Explore the cost of building and maintaining the transmission infrastructure that moves electricity.
 
 - [GitHub source repository](https://github.com/ssosalevis26-coder/Transmission-infrastructure-cost-calculator)
-- Public website · pending authorized deployment and verification
-- Public video demonstration · pending student recording and link verification
+- [Public website](https://ssosalevis26-coder.github.io/Transmission-infrastructure-cost-calculator/)
+
+## Zoom demo recording
+
+[Watch the Zoom demo (5:00)](https://udel.zoom.us/rec/share/phPkoTE04AEnL_9-GqcJ1KueaHkbNdiNK5YD1g80JO7p6UPQ7OQ-9B4OUsCecSMB.3AIqWG9I0MDI-CUj) · [Recording section](zoom-recording/README.md)
 
 ## Run locally
 
