@@ -7,7 +7,7 @@ An educational Python and Drafter website by Salvador Sosa for University of Del
 
 ## Zoom demo recording
 
-[Open the Zoom demo recording section](zoom-recording/README.md).
+[Watch the Zoom demo (5:00)](https://udel.zoom.us/rec/share/phPkoTE04AEnL_9-GqcJ1KueaHkbNdiNK5YD1g80JO7p6UPQ7OQ-9B4OUsCecSMB.3AIqWG9I0MDI-CUj) · [Recording section](zoom-recording/README.md)
 
 ## Run locally
 
