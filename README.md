@@ -5,9 +5,9 @@ An educational Python and Drafter website by Salvador Sosa for University of Del
 - [GitHub source repository](https://github.com/ssosalevis26-coder/Transmission-infrastructure-cost-calculator)
 - [Public website](https://ssosalevis26-coder.github.io/Transmission-infrastructure-cost-calculator/)
 
-## Zoom demo recording
+## Video explanation of app
 
-[Watch the Zoom demo (5:00)](https://udel.zoom.us/rec/share/K9DBwjjPob9pdb0guocgZhqLeyYDglUf2d9_Zy2heRzM3-PN4FbLi8S0-CAFyvAS.GrT2e2Q9M5hUVrCA) · [Recording section](zoom-recording/README.md)
+[Watch the video explanation (5:00)](https://udel.zoom.us/rec/share/K9DBwjjPob9pdb0guocgZhqLeyYDglUf2d9_Zy2heRzM3-PN4FbLi8S0-CAFyvAS.GrT2e2Q9M5hUVrCA) · [Video section](video-explanation-of-app/README.md)
 
 ## Run locally
 
