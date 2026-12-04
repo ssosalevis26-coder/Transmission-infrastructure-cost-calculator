@@ -7,7 +7,7 @@ An educational Python and Drafter website by Salvador Sosa for University of Del
 
 ## Zoom demo recording
 
-[Watch the Zoom demo (5:00)](https://udel.zoom.us/rec/share/phPkoTE04AEnL_9-GqcJ1KueaHkbNdiNK5YD1g80JO7p6UPQ7OQ-9B4OUsCecSMB.3AIqWG9I0MDI-CUj) · [Recording section](zoom-recording/README.md)
+[Watch the Zoom demo (5:00)](https://udel.zoom.us/rec/share/K9DBwjjPob9pdb0guocgZhqLeyYDglUf2d9_Zy2heRzM3-PN4FbLi8S0-CAFyvAS.GrT2e2Q9M5hUVrCA) · [Recording section](zoom-recording/README.md)
 
 ## Run locally
 
@@ -31,7 +31,7 @@ Open the address printed by Drafter. Start at **UGI study**, then open **Lifetim
 | [grid.svg](grid.svg), [style.css](style.css) | Original diagram and responsive theme |
 | [test_main.py](test_main.py) | Route, calculation, validation and State tests |
 | [PLANNING.md](PLANNING.md) | Prior design, route inventory and feedback implementation |
-| [AI-DISCLOSURE.md](AI-DISCLOSURE.md), [VIDEO.md](VIDEO.md) | AI-use record and student demo guide |
+| [AI-DISCLOSURE.md](AI-DISCLOSURE.md) | AI-use record |
 
 ## Research and methods
 
