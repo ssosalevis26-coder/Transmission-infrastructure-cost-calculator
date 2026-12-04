@@ -1,8 +1,8 @@
+# Drafter's GitHub Pages template uses manual dispatch, a compile step, and a Pages artifact.
+# Explicit asset registration in main.py limits the published files to the app's runtime inputs.
 name: Test and deploy Drafter
 
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -30,6 +30,7 @@ jobs:
         with:
           path: _site
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:

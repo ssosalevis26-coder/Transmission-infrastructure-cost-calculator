@@ -1,16 +1,14 @@
-# Demo video guide
+# Grid Velocity demo guide
 
-1. Open the deployed URL in a fresh browser window. Start a screen recording with
-   your microphone enabled. Show the URL and introduce the planner.
-2. Open **New estimate**. Enter Texas, Solar + storage, 50 MW, an $80M budget,
-   and 2 line miles. Calculate. Point out the $120M capital allowance, $67,600 in
-   raw materials, $40,067,600 shortfall, and the two alternatives.
-3. Save the hybrid. Return to the form, switch to solar, calculate and save.
-   Compare the two rows and explain the budget balance.
-4. Open **Transmission**. Explain quantity per mile, unit price, and the
-   exclusions for the raw materials allowance.
-5. Open **Assumptions**. Explain the four-hour battery and the difference between
-   up-front capital allowances and Lazard's historical LCOE benchmarks.
-6. Verify the recording has legible text and audible narration. Upload it where
-   the TA can play it, verify the sharing link in a signed-out window, and add it
-   to the README under Submission materials.
+Record on the deployed public site with your own voice. Keep the recording under five minutes and show the deployed URL in the address bar.
+
+| Time | What to demonstrate |
+| --- | --- |
+| 0:00–0:35 | Open the public URL and explain the transmission focus. Follow the diagram from solar generation to a home. |
+| 0:35–1:15 | Open the UGI study, define MW and point out the largest bundled package. Open the original PJM source. |
+| 1:15–2:20 | Show the $150.40M default partial model. Enable the optional $162.62M example, change the years or rates, and save, load and remove a named scenario. |
+| 2:20–3:15 | Show the seven stages, manufacturing, Appendix A, and source links. Explain how the model avoids counting materials twice. |
+| 3:15–4:15 | Open About, then show the route functions, State, Scenario, three inputs, conditional checks, comparison loop and tests in the repository. |
+| 4:15–4:45 | Explain the actual feedback and show the related interface changes. |
+
+Confirm the narration is audible and the address and figures are readable. Publish the recording with viewer access, test it while signed out, then add its real link to the README. Use your own observations and responses in the Part 4 Word worksheet and submit it to Canvas.
