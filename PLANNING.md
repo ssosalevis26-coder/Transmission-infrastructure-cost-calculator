@@ -1,8 +1,8 @@
-# Grid Velocity · CISC 106 planning record
+# Public Transmission Cost Calculator · CISC 106 planning record
 
 ## Earlier design
 
-The original Grid Cost Planner screened solar and battery scenarios against a budget and stored comparisons. Its original plan and source code are available in the repository history. Grid Velocity preserves the form, results and saved-case interaction and applies them to different assumptions for the same documented transmission project.
+The original Grid Cost Planner screened solar and battery scenarios against a budget and stored comparisons. Its original plan and source code are available in the repository history. Public Transmission Cost Calculator preserves the form, results and saved-case interaction and applies them to different assumptions for the same documented transmission project.
 
 ## Current design
 

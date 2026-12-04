@@ -1,9 +1,9 @@
-# Grid Velocity
+# Public Transmission Cost Calculator
 
 An educational Python and Drafter website by Salvador Sosa for University of Delaware CISC 106. Explore the cost of building and maintaining the transmission infrastructure that moves electricity.
 
 - [GitHub source repository](https://github.com/ssosalevis26-coder/Transmission-infrastructure-cost-calculator)
-- Public Grid Velocity site · pending authorized deployment and verification
+- Public website · pending authorized deployment and verification
 - Public video demonstration · pending student recording and link verification
 
 ## Run locally
